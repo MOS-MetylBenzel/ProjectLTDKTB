@@ -1,4 +1,4 @@
-# sbpipe — Multi-device Pipe Character Driver
+# Sbpipe — Multi-device Pipe Character Driver
 
 Bài tập lớn cuối học phần Lập trình điều khiển thiết bị (UET-VNU, HK1 2026–2027).
 
