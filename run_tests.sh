@@ -50,7 +50,7 @@ fi
 exec 3<&-
 
 # Run TC01..TC11, TC13
-if ! ./test_sbpipe "$STRESS_SEC"; then
+if ! timeout 90 ./test_sbpipe "$STRESS_SEC"; then
     FAIL=1
 fi
 

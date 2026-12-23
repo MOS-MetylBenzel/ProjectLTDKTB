@@ -18,15 +18,14 @@ Stress: 60s
 [PASS] TC10: invalid user pointers return -EFAULT without altering buffer
 [PASS] TC11: poll() reports POLLIN/POLLOUT accurately in all 3 states
 [INFO] TC13: running stress test (4W/4R) for 60s...
-[INFO] TC13: written=3009743 read=3009743 missing=0 dup=0 bad=0 short=0
+[INFO] TC13: written=3225135 read=3225135 missing=0 dup=0 bad=0 short=0
 [PASS] TC13: all packets delivered exactly once without corruption
 
 Summary: ALL PASSED (failures=0)
 [PASS] TC12b: rmmod succeeded and removed /dev/sbpipe0, /dev/sbpipe1
 === New dmesg lines ===
-[  526.559389] sbpipe: loading out-of-tree module taints kernel.
-[  526.559403] sbpipe: module verification failed: signature and/or required key missing - tainting kernel
-[  526.586141] sbpipe: loaded (major=239, devs=2, capacity=4096)
-[  589.904061] sbpipe: unloaded
+[ 3878.832025] sbpipe: loaded (major=239, devs=2, capacity=4096)
+[ 3908.285376] workqueue: vmstat_shepherd hogged CPU for >10000us 7 times, consider switching to WQ_UNBOUND
+[ 3941.209880] sbpipe: unloaded
 =======================
 [PASS] TC14: dmesg clean (no Oops/BUG/WARNING)
