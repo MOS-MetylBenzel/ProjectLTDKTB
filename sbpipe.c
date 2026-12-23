@@ -52,7 +52,7 @@ static int sbpipe_open(struct inode *inode, struct file *filp)
 	if (filp->f_mode & FMODE_READ)
 		dev->readers++;
 	if (filp->f_mode & FMODE_WRITE)
-		dev->writers++;
+		WRITE_ONCE(dev->writers, dev->writers + 1);
 
 	mutex_unlock(&dev->lock);
 	return stream_open(inode, filp);
@@ -66,7 +66,7 @@ static int sbpipe_release(struct inode *inode, struct file *filp)
 	if (filp->f_mode & FMODE_READ)
 		dev->readers--;
 	if (filp->f_mode & FMODE_WRITE) {
-		dev->writers--;
+		WRITE_ONCE(dev->writers, dev->writers - 1);
 		if (dev->writers == 0)
 			wake_up_interruptible(&dev->read_q);
 	}
@@ -123,7 +123,7 @@ static ssize_t sbpipe_read(struct file *filp, char __user *ubuf,
 	}
 
 	dev->head = (dev->head + (unsigned int)to_read) % dev->capacity;
-	dev->count -= (unsigned int)to_read;
+	WRITE_ONCE(dev->count, dev->count - ((unsigned int)to_read));
 
 	mutex_unlock(&dev->lock);
 	wake_up_interruptible(&dev->write_q);
@@ -187,7 +187,7 @@ static ssize_t sbpipe_write(struct file *filp, const char __user *ubuf,
 		memcpy(dev->buf, kbuf + first, second);
 
 	dev->tail = (dev->tail + (unsigned int)to_write) % dev->capacity;
-	dev->count += (unsigned int)to_write;
+	WRITE_ONCE(dev->count, dev->count + ((unsigned int)to_write));
 
 	kfree(kbuf);
 	mutex_unlock(&dev->lock);

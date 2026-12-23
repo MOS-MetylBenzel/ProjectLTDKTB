@@ -3,7 +3,8 @@ Kernel: 7.0.0-56-generic
 CPUs:   4
 Module: ./sbpipe.ko
 Stress: 60s
-=====================
+Timeout: 90s
+===================
 [INFO] Loading ./sbpipe.ko...
 [PASS] TC12a: rmmod refused while device is open
 [PASS] TC01: 2 devices exist, independent, lseek returns ESPIPE
@@ -18,14 +19,16 @@ Stress: 60s
 [PASS] TC10: invalid user pointers return -EFAULT without altering buffer
 [PASS] TC11: poll() reports POLLIN/POLLOUT accurately in all 3 states
 [INFO] TC13: running stress test (4W/4R) for 60s...
-[INFO] TC13: written=3225135 read=3225135 missing=0 dup=0 bad=0 short=0
+[INFO] TC13: written=3038171 read=3038171 missing=0 dup=0 bad=0 short=0
 [PASS] TC13: all packets delivered exactly once without corruption
 
 Summary: ALL PASSED (failures=0)
 [PASS] TC12b: rmmod succeeded and removed /dev/sbpipe0, /dev/sbpipe1
 === New dmesg lines ===
-[ 3878.832025] sbpipe: loaded (major=239, devs=2, capacity=4096)
-[ 3908.285376] workqueue: vmstat_shepherd hogged CPU for >10000us 7 times, consider switching to WQ_UNBOUND
-[ 3941.209880] sbpipe: unloaded
-=======================
-[PASS] TC14: dmesg clean (no Oops/BUG/WARNING)
+[ 1906.817730] sbpipe: loaded (major=239, devs=2, capacity=4096)
+[ 1962.975404] workqueue: psi_avgs_work hogged CPU for >10000us 7 times, consider switching to WQ_UNBOUND
+[ 1969.418756] sbpipe: unloaded
+===================
+[PASS] TC14: dmesg clean for driver (no Oops/BUG/WARNING)
+[INFO] TC14: kernel workqueue CPU contention notice (unrelated to sbpipe)
+Result: ALL PASSED (failures=0)
