@@ -1,0 +1,32 @@
+=== Platform Info ===
+Kernel: 7.0.0-56-generic
+CPUs:   4
+Module: ./sbpipe.ko
+Stress: 60s
+=====================
+[INFO] Loading ./sbpipe.ko...
+[PASS] TC12a: rmmod refused while device is open
+[PASS] TC01: 2 devices exist, independent, lseek returns ESPIPE
+[PASS] TC02: read() returns bytes in FIFO order and removes them
+[PASS] TC03: read() blocks when empty with writer open, wakes on write
+[PASS] TC04: read() returns 0 (EOF) when empty and no writer open
+[PASS] TC05: write() (>64B) stores as many bytes as fit and returns count
+[PASS] TC06: write() blocks when full, wakes when reader frees space
+[PASS] TC07: write() <= 64B is atomic, no interleaving across 4 writers
+[PASS] TC08: O_NONBLOCK returns -EAGAIN when read/write would sleep
+[PASS] TC09: signal interrupts sleeping read()/write() (ERESTARTSYS->EINTR)
+[PASS] TC10: invalid user pointers return -EFAULT without altering buffer
+[PASS] TC11: poll() reports POLLIN/POLLOUT accurately in all 3 states
+[INFO] TC13: running stress test (4W/4R) for 60s...
+[INFO] TC13: written=3009743 read=3009743 missing=0 dup=0 bad=0 short=0
+[PASS] TC13: all packets delivered exactly once without corruption
+
+Summary: ALL PASSED (failures=0)
+[PASS] TC12b: rmmod succeeded and removed /dev/sbpipe0, /dev/sbpipe1
+=== New dmesg lines ===
+[  526.559389] sbpipe: loading out-of-tree module taints kernel.
+[  526.559403] sbpipe: module verification failed: signature and/or required key missing - tainting kernel
+[  526.586141] sbpipe: loaded (major=239, devs=2, capacity=4096)
+[  589.904061] sbpipe: unloaded
+=======================
+[PASS] TC14: dmesg clean (no Oops/BUG/WARNING)

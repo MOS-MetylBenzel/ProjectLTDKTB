@@ -1,0 +1,45 @@
+[  358.921500] audit: type=1400 audit(1798011628.355:265): apparmor="DENIED" operation="getattr" class="file" info="Failed name lookup - disconnected path" error=-13 profile="unprivileged_userns" name="" pid=4385 comm="systemd-detect-" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+[  372.824121] INFO: task test_sbpipe:4344 blocked for more than 122 seconds.
+[  372.824193]       Tainted: G           OE       7.0.0-56-generic #56-Ubuntu
+[  372.824198] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+[  372.824256] task:test_sbpipe     state:D stack:0     pid:4344  tgid:4344  ppid:4310   task_flags:0x400000 flags:0x00080002
+[  372.824272] Call Trace:
+[  372.824277]  <TASK>
+[  372.824284]  __schedule+0x29e/0x640
+[  372.824416]  schedule+0x27/0xb0
+[  372.824422]  schedule_preempt_disabled+0x15/0x30
+[  372.824428]  __mutex_lock.constprop.0+0x554/0xb10
+[  372.824436]  __mutex_lock_slowpath+0x13/0x20
+[  372.824506]  mutex_lock+0x3b/0x50
+[  372.824515]  sbpipe_release+0x1c/0x80 [sbpipe_buggy]
+[  372.824521]  __fput+0xed/0x2d0
+[  372.824592]  fput_close_sync+0x40/0xc0
+[  372.824598]  __x64_sys_close+0x3e/0x90
+[  372.824665]  x64_sys_call+0x1718/0x2390
+[  372.824736]  do_syscall_64+0x105/0x580
+[  372.824742]  ? pte_offset_map_rw_nolock+0x20/0xa0
+[  372.824812]  ? handle_pte_fault+0x141/0x1f0
+[  372.824930]  ? __pmd_alloc+0x166/0x1f0
+[  372.825101]  ? __handle_mm_fault+0x493/0x720
+[  372.825108]  ? count_memcg_events+0x103/0x250
+[  372.825183]  ? handle_mm_fault+0x1c3/0x2e0
+[  372.825189]  ? arch_exit_to_user_mode_prepare.isra.0+0xd/0x100
+[  372.825195]  ? irqentry_exit+0x97/0x6f0
+[  372.825201]  ? clear_bhb_loop+0x70/0xc0
+[  372.825207]  ? clear_bhb_loop+0x70/0xc0
+[  372.825210]  ? clear_bhb_loop+0x70/0xc0
+[  372.825214]  ? clear_bhb_loop+0x70/0xc0
+[  372.825218]  entry_SYSCALL_64_after_hwframe+0x76/0x7e
+[  372.825222] RIP: 0033:0x73f831ea04c6
+[  372.825296] RSP: 002b:00007fff75fae750 EFLAGS: 00000202 ORIG_RAX: 0000000000000003
+[  372.825304] RAX: ffffffffffffffda RBX: 0000000000000003 RCX: 000073f831ea04c6
+[  372.825307] RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000003
+[  372.825310] RBP: 00007fff75fae760 R08: 0000000000000000 R09: 0000000000000000
+[  372.825312] R10: 0000000000000000 R11: 0000000000000202 R12: 00007fff75fb05e4
+[  372.825315] R13: 0000000000000002 R14: 000073f83215a000 R15: 00005def73cc6d00
+[  372.825322]  </TASK>
+[  372.825397] INFO: task test_sbpipe:4344 is blocked on a mutex likely owned by task bash:4310.
+[  372.825404] task:bash            state:S stack:0     pid:4310  tgid:4310  ppid:3959   task_flags:0x400000 flags:0x00080000
+[  372.825411] Call Trace:
+[  372.825414]  <TASK>
+[  372.825417]  __schedule+0x29e/0x640
